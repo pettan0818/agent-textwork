@@ -1,0 +1,47 @@
+# 決算書 / Financial Statement
+
+**会社名 / Company:** {{ statement.company_name }}
+**事業年度 / Fiscal Year:** {{ statement.fiscal_year_start.strftime("%Y年%m月%d日") }} ～ {{ statement.fiscal_year_end.strftime("%Y年%m月%d日") }}
+
+---
+
+## 資産 / Assets
+
+| 勘定科目 / Account | 金額 / Amount (¥) |
+|---|---|
+{% for item in statement.items if item.category == "asset" %}
+| {{ item.account_name }} | {{ "{:,.0f}".format(item.amount) }} |
+{% endfor %}
+| **資産合計 / Total Assets** | **{{ "{:,.0f}".format(statement.total_assets) }}** |
+
+---
+
+## 負債 / Liabilities
+
+| 勘定科目 / Account | 金額 / Amount (¥) |
+|---|---|
+{% for item in statement.items if item.category == "liability" %}
+| {{ item.account_name }} | {{ "{:,.0f}".format(item.amount) }} |
+{% endfor %}
+| **負債合計 / Total Liabilities** | **{{ "{:,.0f}".format(statement.total_liabilities) }}** |
+
+---
+
+## 純資産 / Equity
+
+| 勘定科目 / Account | 金額 / Amount (¥) |
+|---|---|
+{% for item in statement.items if item.category == "equity" %}
+| {{ item.account_name }} | {{ "{:,.0f}".format(item.amount) }} |
+{% endfor %}
+| **純資産合計 / Total Equity** | **{{ "{:,.0f}".format(statement.total_equity) }}** |
+
+---
+
+## 検証 / Verification
+
+| 区分 / Category | 金額 / Amount (¥) |
+|---|---|
+| 資産合計 / Total Assets | {{ "{:,.0f}".format(statement.total_assets) }} |
+| 負債・純資産合計 / Total Liabilities + Equity | {{ "{:,.0f}".format(statement.total_liabilities + statement.total_equity) }} |
+| **差額 / Difference** | **{{ "{:,.0f}".format(statement.total_assets - statement.total_liabilities - statement.total_equity) }}** |

@@ -1,0 +1,46 @@
+# 請求書 / Invoice
+
+**請求書番号 / Invoice No.:** {{ invoice.invoice_number }}
+**発行日 / Issue Date:** {{ invoice.issue_date.strftime("%Y年%m月%d日") }}
+**支払期限 / Due Date:** {{ invoice.due_date.strftime("%Y年%m月%d日") }}
+
+---
+
+## 請求元 / From
+
+{{ invoice.seller_name }}
+{{ invoice.seller_address }}
+適格請求書発行事業者登録番号 / Invoice Issuer Registration No.: {{ invoice.seller_registration_number }}
+
+## 請求先 / To
+
+{{ invoice.buyer_name }}
+{{ invoice.buyer_address }}
+
+---
+
+## 明細 / Line Items
+
+| 品目 / Description | 数量 / Qty | 単価 / Unit Price | 小計 / Subtotal | 消費税 / Tax ({{ (invoice.items[0].tax_rate * 100) | int }}%) | 合計 / Total |
+|---|---|---|---|---|---|
+{% for item in invoice.items %}
+| {{ item.description }} | {{ item.quantity }} | ¥{{ "{:,.0f}".format(item.unit_price) }} | ¥{{ "{:,.0f}".format(item.subtotal) }} | ¥{{ "{:,.0f}".format(item.tax_amount) }} | ¥{{ "{:,.0f}".format(item.total) }} |
+{% endfor %}
+
+---
+
+## 合計 / Summary
+
+| | 金額 / Amount |
+|---|---|
+| 小計 / Subtotal | ¥{{ "{:,.0f}".format(invoice.subtotal) }} |
+| 消費税合計 / Total Tax | ¥{{ "{:,.0f}".format(invoice.tax_amount) }} |
+| **請求合計 / Total Due** | **¥{{ "{:,.0f}".format(invoice.total) }}** |
+
+{% if invoice.notes %}
+---
+
+## 備考 / Notes
+
+{{ invoice.notes }}
+{% endif %}

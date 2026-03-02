@@ -1,0 +1,20 @@
+# 仕訳帳 / Journal Entry
+
+**仕訳番号 / Entry No.:** {{ entry.entry_number }}
+**日付 / Date:** {{ entry.entry_date.strftime("%Y年%m月%d日") }}
+**摘要 / Description:** {{ entry.description }}
+
+---
+
+## 仕訳明細 / Entry Lines
+
+| 勘定科目コード / Account Code | 勘定科目 / Account Name | 借方 / Debit (¥) | 貸方 / Credit (¥) | 摘要 / Note |
+|---|---|---|---|---|
+{% for line in entry.lines %}
+| {{ line.account_code }} | {{ line.account_name }} | {% if line.debit %}{{ "{:,.0f}".format(line.debit) }}{% else %}-{% endif %} | {% if line.credit %}{{ "{:,.0f}".format(line.credit) }}{% else %}-{% endif %} | {{ line.description }} |
+{% endfor %}
+| **合計 / Total** | | **{{ "{:,.0f}".format(entry.total_debit) }}** | **{{ "{:,.0f}".format(entry.total_credit) }}** | |
+
+---
+
+**貸借一致 / Balanced:** {{ "✅ 一致" if entry.is_balanced else "❌ 不一致" }}

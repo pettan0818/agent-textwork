@@ -1,0 +1,42 @@
+# 税務申告書 / Tax Report
+
+**申告書種別 / Report Type:** {{ report.report_type }}
+**対象年度 / Fiscal Year:** {{ report.fiscal_year }}年度
+
+---
+
+## 申告者情報 / Taxpayer Information
+
+| 項目 / Field | 内容 / Value |
+|---|---|
+| 氏名・法人名 / Name | {{ report.taxpayer_name }} |
+| 納税者番号 / Taxpayer ID | {{ report.taxpayer_id }} |
+| 住所・所在地 / Address | {{ report.taxpayer_address }} |
+
+---
+
+## 収入・控除明細 / Income & Deductions
+
+| 項目 / Description | 金額 / Amount (¥) | 種別 / Type |
+|---|---|---|
+{% for item in report.items %}
+| {{ item.description }} | {{ "{:,.0f}".format(item.amount) }} | {{ "控除 / Deduction" if item.deductible else "収入 / Income" }} |
+{% endfor %}
+
+---
+
+## 課税所得計算 / Taxable Income Calculation
+
+| 区分 / Category | 金額 / Amount (¥) |
+|---|---|
+| 総収入金額 / Gross Income | {{ "{:,.0f}".format(report.gross_income) }} |
+| 控除合計 / Total Deductions | {{ "{:,.0f}".format(report.total_deductions) }} |
+| **課税所得金額 / Taxable Income** | **{{ "{:,.0f}".format(report.taxable_income) }}** |
+
+{% if report.notes %}
+---
+
+## 備考 / Notes
+
+{{ report.notes }}
+{% endif %}
